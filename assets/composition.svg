@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-labelledby="title desc" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">ViewModel Composition</title>
+  <desc id="desc">A browser requests GET /product/42. The composition gateway runs the Marketing, Sales, and Warehouse handlers for the route. Each one reads its own service's data and adds it to the view model: the product name and description from Marketing, the price from Sales, and the stock from Warehouse.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="760" height="370" fill="#ffffff"/>
+
+  <!-- Browser -->
+  <rect x="20" y="60" width="150" height="70" rx="8" fill="#f4f4f4" stroke="#555"/>
+  <text x="95" y="90" text-anchor="middle" font-size="16" font-weight="600" fill="#222">Browser</text>
+  <text x="95" y="112" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#444">GET /product/42</text>
+
+  <!-- Gateway -->
+  <rect x="230" y="40" width="190" height="110" rx="8" fill="#f4f4f4" stroke="#555"/>
+  <text x="325" y="80" text-anchor="middle" font-size="16" font-weight="600" fill="#222">Composition gateway</text>
+  <text x="325" y="104" text-anchor="middle" font-size="13" fill="#444">runs every handler</text>
+  <text x="325" y="122" text-anchor="middle" font-size="13" fill="#444">for the route</text>
+  <line x1="170" y1="95" x2="226" y2="95" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Services -->
+  <g font-size="13">
+    <rect x="490" y="20" width="160" height="60" rx="8" fill="#e8f1f8" stroke="#2a6f9e"/>
+    <text x="570" y="45" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5277">Marketing</text>
+    <text x="570" y="65" text-anchor="middle" fill="#1d5277">name, description</text>
+
+    <rect x="490" y="115" width="160" height="60" rx="8" fill="#e9f5ee" stroke="#2e7d4f"/>
+    <text x="570" y="140" text-anchor="middle" font-size="15" font-weight="600" fill="#215c3a">Sales</text>
+    <text x="570" y="160" text-anchor="middle" fill="#215c3a">price</text>
+
+    <rect x="490" y="210" width="160" height="60" rx="8" fill="#fbefe4" stroke="#b0611f"/>
+    <text x="570" y="235" text-anchor="middle" font-size="15" font-weight="600" fill="#83460f">Warehouse</text>
+    <text x="570" y="255" text-anchor="middle" fill="#83460f">stock</text>
+  </g>
+  <line x1="420" y1="75" x2="486" y2="50" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="105" x2="486" y2="145" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="410" y1="150" x2="486" y2="235" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Databases -->
+  <g stroke-width="1.2">
+    <path d="M680,38 v24 a22,7 0 0,0 44,0 v-24" fill="#e8f1f8" stroke="#2a6f9e"/>
+    <ellipse cx="702" cy="38" rx="22" ry="7" fill="#e8f1f8" stroke="#2a6f9e"/>
+    <path d="M680,133 v24 a22,7 0 0,0 44,0 v-24" fill="#e9f5ee" stroke="#2e7d4f"/>
+    <ellipse cx="702" cy="133" rx="22" ry="7" fill="#e9f5ee" stroke="#2e7d4f"/>
+    <path d="M680,228 v24 a22,7 0 0,0 44,0 v-24" fill="#fbefe4" stroke="#b0611f"/>
+    <ellipse cx="702" cy="228" rx="22" ry="7" fill="#fbefe4" stroke="#b0611f"/>
+  </g>
+  <line x1="650" y1="50" x2="676" y2="50" stroke="#555" stroke-width="1.2"/>
+  <line x1="650" y1="145" x2="676" y2="145" stroke="#555" stroke-width="1.2"/>
+  <line x1="650" y1="240" x2="676" y2="240" stroke="#555" stroke-width="1.2"/>
+
+  <!-- View model -->
+  <rect x="20" y="200" width="400" height="160" rx="8" fill="#ffffff" stroke="#555" stroke-dasharray="5 4"/>
+  <text x="40" y="228" font-size="15" font-weight="600" fill="#222">Composed view model</text>
+  <g font-size="14" font-family="Menlo, Consolas, monospace">
+    <text x="40" y="258" fill="#444">productId: 42</text>
+    <text x="40" y="280" fill="#1d5277">productName: "Sample product"</text>
+    <text x="40" y="302" fill="#1d5277">productDescription: "A sample product"</text>
+    <text x="40" y="324" fill="#215c3a">productPrice: 100</text>
+    <text x="40" y="346" fill="#83460f">inStock: true</text>
+  </g>
+  <line x1="300" y1="150" x2="300" y2="196" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="95" y1="196" x2="95" y2="134" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="105" y="172" font-size="12" fill="#444">response</text>
+</svg>

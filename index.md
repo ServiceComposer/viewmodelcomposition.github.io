@@ -18,9 +18,58 @@ This is the beginning of a road that can only lead to a distributed monolith, wh
 
 ViewModel Composition techniques are designed to address all these concerns. ViewModel Composition brings the separation of concerns, designed at the back end, to the front end.
 
+## How it works
+
+![A browser requests GET /product/42. The composition gateway runs the Marketing, Sales, and Warehouse handlers for the route, and each one adds the data its service owns to the composed view model.](assets/composition.svg)
+
+Each service owns some of the data a page shows. On a product page, Marketing owns the name and the description, Sales owns the price, and Warehouse owns the stock. Instead of copying that data to a single place to display it, each service provides a small piece of code, a composition handler, that runs in a composition gateway, or in the web application itself:
+
+1. A request for the page, e.g. `GET /product/42`, reaches the gateway.
+2. The gateway runs all the handlers registered for that route, in parallel.
+3. Each handler reads the data its service owns, from its own database or API, and adds it to a shared view model.
+4. The gateway returns the composed view model.
+
+No service knows about the others, and the data stays with the service that owns it. Showing more data on a page means adding a handler, without changing the other services.
+
+## When to use it
+
+ViewModel Composition fits when:
+
+- the data a page shows is owned by several services, and each service should keep owning it;
+- the alternative is copying data between services, through rich events or a shared read store, only to display it;
+- several teams contribute to the same pages, and should be able to change their part independently.
+
+It's not needed when a page's data comes from a single service: call that service directly.
+
+Plan for:
+
+- **Lists.** Each handler adds its data for all the items of the list at once, with one query per service, not one per item. Searching, filtering, or sorting by data owned by different services needs one service to own the search, and return the matching items for the others to compose.
+- **Writes.** A form whose data belongs to several services can be composed too: each handler handles the part its service owns. There's no transaction across services, so each part must be able to succeed or fail on its own.
+
 ## ServiceComposer
 
 [ServiceComposer](https://github.com/ServiceComposer/ServiceComposer.AspNetCore) is an open source ViewModel Composition gateway for ASP.NET Core. Each service contributes the data it owns to the view model of a request, without knowing about the other services: for example, on a product page, the Sales service adds the price, and the Marketing service adds the name and the description.
+
+For example, the Sales service's handler for the product page adds the price:
+
+```cs
+public class SalesProductInfo : ICompositionRequestsHandler
+{
+    [HttpGet("/product/{id}")]
+    public Task Handle(HttpRequest request)
+    {
+        var vm = request.GetComposedResponseModel();
+
+        //retrieve product details from the sales database or service
+        vm.ProductId = request.HttpContext.GetRouteValue("id")?.ToString();
+        vm.ProductPrice = 100;
+
+        return Task.CompletedTask;
+    }
+}
+```
+
+The Marketing and Warehouse services have their own handlers for the same route, and ServiceComposer composes all of them into a single response.
 
 - [Getting started](https://github.com/ServiceComposer/ServiceComposer.AspNetCore/blob/main/docs/getting-started.md)
 - [Documentation](https://github.com/ServiceComposer/ServiceComposer.AspNetCore/tree/main/docs)
