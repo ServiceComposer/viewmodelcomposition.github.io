@@ -7,4 +7,5 @@ lsi: false
 ### content configuration ###
 theme: jekyll-theme-minimal
 title: ViewModel Composition
+description: Bring the separation of concerns of service-oriented back ends to the front end.
 logo: assets/ServiceComposer.png
